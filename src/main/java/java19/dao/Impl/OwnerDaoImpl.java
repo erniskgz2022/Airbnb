@@ -5,15 +5,22 @@ import java19.dao.GenericDao;
 import java19.util.Util;
 import org.hibernate.Session;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class OwnerDaoImpl implements GenericDao<Owner> {
     @Override
     public void create(Owner owner) {
+        int age = LocalDate.now().getYear() - owner.getDateOfBirth().getYear();
+        if (age < 18) {
+            System.out.println("Owner cannot be created! Under 18 years of age.");
+            return;
+        }
         try(Session session = Util.getSession().openSession()) {
             session.beginTransaction();
             session.persist(owner);
             session.getTransaction().commit();
+            System.out.println("Owner successfully created!");
         }
     }
 

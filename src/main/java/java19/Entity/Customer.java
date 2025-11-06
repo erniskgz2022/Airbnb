@@ -36,4 +36,16 @@ public class Customer {
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
     List<Rent_info>  rent_infos = new ArrayList<>();
 
+    public Customer(String firstName, String lastName, String email, Date dateOfBirth, Gender gender, String nationality, FamilyStatus familyStatus) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.dateOfBirth = dateOfBirth;
+        this.gender = gender;
+        this.nationality = nationality;
+        this.familyStatus = familyStatus;
+    }
+
+    public Customer(String ernis, String turgunbaiUulu, Date date, Gender gender) {
+    }
 }

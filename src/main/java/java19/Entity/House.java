@@ -41,4 +41,18 @@ public class House {
     @JoinColumn(name = "rent_info_id")
     private Rent_info rentInfo;
 
+    public House(HouseType houseType, BigDecimal price, Double rating, String description, int room, boolean furniture) {
+        this.houseType = houseType;
+        this.price = price;
+        this.rating = rating;
+        this.description = description;
+        this.room = room;
+        this.furniture = furniture;
+    }
+
+    public House() {
+    }
+
+    public House(Object o, HouseType houseType, BigDecimal bigDecimal, double v, String centerApartment, int i, boolean b) {
+    }
 }

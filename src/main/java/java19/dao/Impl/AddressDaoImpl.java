@@ -3,6 +3,7 @@ package java19.dao.Impl;
 import java19.Entity.Address;
 import java19.dao.AddressDao;
 import java19.util.Util;
+import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import java.util.List;
 
@@ -44,7 +45,7 @@ public class AddressDaoImpl implements AddressDao {
                 System.out.println("Address not found with id " + id);
             }
             session.getTransaction().commit();
-        }catch(Exception e) {
+        }catch(HibernateException e) {
             System.out.println(e.getMessage());
         }
     }
@@ -60,7 +61,7 @@ public class AddressDaoImpl implements AddressDao {
                 System.out.println("Address not found with id " + id);
             }
             session.getTransaction().commit();
-        }catch(Exception e) {
+        }catch(HibernateException e) {
             System.out.println(e.getMessage());
         }
     }

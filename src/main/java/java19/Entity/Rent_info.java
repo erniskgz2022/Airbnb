@@ -30,9 +30,15 @@ public class Rent_info {
     @ManyToOne()
     @JoinColumn(name = "owner_id")
     Owner owner;
+//    OneToOne Bi
+    @ManyToOne()
+    @JoinColumn(name = "house_id")
+    House house;
 
     public Rent_info(LocalDate checkIn, LocalDate checkOut) {
         this.checkIn = checkIn;
         this.checkOut = checkOut;
     }
+
+
 }
